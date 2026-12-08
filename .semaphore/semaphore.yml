@@ -14,21 +14,12 @@ auto_cancel:
   running:
     when: branch != 'main'
 
-global_job_config:
-  secrets:
-    - name: codecov-go-replidentity
-  epilogue:
-    always:
-      commands:
-        - '[[ -e scripts/codecov.sh ]] && ./scripts/codecov.sh'
-
 blocks:
   - name: test
     task:
       prologue:
         commands:
           - checkout
-          - ./scripts/install_codecov.sh
           - sem-version go 1.22
           - go mod download
       jobs:
