@@ -566,6 +566,9 @@ func decodeUnsafePASETO(token string) ([]byte, error) {
 		return nil, fmt.Errorf("invalid token body payload: %w", err)
 	}
 	// v2.public tokens have a 64-byte signature after the main body.
+	if len(bytes) < 64 {
+		return nil, fmt.Errorf("token body too short: %d bytes, need at least 64 for the signature", len(bytes))
+	}
 	bytes, err = base64.StdEncoding.DecodeString(string(bytes[:len(bytes)-64]))
 	if err != nil {
 		return nil, fmt.Errorf("invalid token body internal payload: %w", err)
