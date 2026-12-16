@@ -22,7 +22,7 @@
               ./examples)
           ];
         };
-        vendorHash = "sha256-eDbCuT054SI99IhvvgXlsM80xg2iKMosWCJMKqkl+4s=";
+        vendorHash = "sha256-yaA/fCkiFGupbc8Y9Jpt1rETsj0Y3SSAUOmcC1t5YUE=";
         buildPhase = "true";
         checkPhase = ''
           runHook preCheck
