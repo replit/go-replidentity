@@ -31,7 +31,7 @@ const (
 	PaserkSIDHeader = "k2.sid."
 
 	// PaserkPIDHeader is the header of a PASERK pid:
-	// https://github.com/paseto-standard/paserk/blob/master/types/sid.md
+	// https://github.com/paseto-standard/paserk/blob/master/types/pid.md
 	PaserkPIDHeader = "k2.pid."
 
 	// PaserkGSAIDHeader is the header of a PASERK [api.GovalSigningAuthority] id. This
